@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172f29">
+  <meta name="description" content="An offline-first planning lab for shared EV charging. Maximise served energy, schedule cleaner half-hours and prove when a fleet cannot fit.">
+  <title>Shiftlight · Fleet charging lab</title>
+  <link rel="stylesheet" href="screen.css">
+  <script defer src="grid.js"></script>
+  <script defer src="solver.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div><span class="mark" aria-hidden="true">↗</span><b>shiftlight</b><span class="tag">DEPOT LAB</span></div>
+  <div><a href="#method">How it works</a><button id="export">Export CSV ↓</button></div>
+</header>
+<main>
+  <div class="intro">
+    <div><small>GB · SHARED CHARGING / UTC</small><h1>Move the charge.<br><em>Keep the deadline.</em></h1></div>
+    <div id="controls">
+      <label for="capacity">Simultaneous 7 kW sessions</label>
+      <div class="toggles"><select id="capacity" aria-label="Site capacity"></select><button id="stress">Try one bay</button><button id="reset">Reset</button></div>
+      <div class="source"><select id="day" aria-label="Archived replay day"></select><button id="fetch">Load tomorrow</button></div>
+      <div id="gridStatus" role="status"></div>
+    </div>
+  </div>
+  <section class="metrics" aria-live="polite">
+    <div><small>ENERGY SCHEDULED</small><strong id="energy"></strong><span id="served"></span></div>
+    <div><small>FORECAST INTENSITY × kWh</small><strong id="savings"></strong><span id="comparison"></span></div>
+    <div><small>EX-POST ESTIMATE</small><strong id="outturn"></strong><span id="actual"></span></div>
+  </section>
+  <section id="warning" hidden role="alert"></section>
+  <section class="board">
+    <div class="section-head">
+      <h2>Dispatch board</h2>
+      <div class="switch"><button id="carbon" aria-pressed="true">Lower CO₂</button><button id="early" aria-pressed="false">Earliest</button></div>
+    </div>
+    <div id="scroll" tabindex="0" aria-label="Scrollable time chart">
+      <div id="chart"></div>
+    </div>
+    <p class="legend"><span class="key filled"></span> Assigned <span class="key available"></span> Available <span class="key missed"></span> Shortfall in row label <span id="readout">Half-hour blocks · all times UTC</span></p>
+    <div id="interval" aria-live="polite">Select an intensity bar to inspect a half hour.</div>
+  </section>
+  <section class="board">
+    <div class="section-head"><h2>Vehicle requests</h2><button id="add">+ Add van</button></div>
+    <p>Each block delivers 3.5 kWh in the model. A vehicle can pause and resume while parked.</p>
+    <div id="vehicles"></div>
+  </section>
+  <section class="board">
+    <h2>Does this work on other days?</h2>
+    <p id="audit"></p>
+    <p>Same requests, same capacity, different GB grid readings. Of 1–30 December 2026, six days are excluded for incomplete forecasts or estimated actuals. Each square replays a day. Negative values indicate a lower estimate than the earliest plan.</p>
+    <div id="month"></div>
+  </section>
+  <section class="board" id="method">
+    <h2>Inspect the assumptions</h2>
+    <div class="notes">
+      <p><strong>Demand first.</strong> Both schedules serve as many requested blocks as possible, subject to each van’s arrival, departure and one-block-per-slot limit. Then one minimises forecast intensity; the other minimises the sum of slot numbers. They have the same total energy. An incomplete plan can distribute shortfalls differently.</p>
+      <p><strong>Replay, not a prediction.</strong> The sample uses five fictional vans with archived national GB readings. Estimated actuals never influence scheduling. The archive is not evidence of a forecast available at a specific historical instant. Average grid intensity is not marginal emissions or verified avoided CO₂.</p>
+      <p><strong>Planning only.</strong> Assumes interruptible 7 kW sessions, enough connected vehicles, no losses, no taper and a flat site limit. No charger control, costs, priorities, guaranteed full charges or overnight windows. Check operational, equipment and safety constraints separately.</p>
+      <p><strong>Offline by default.</strong> No accounts or tracking. “Load tomorrow” requests the next UTC day from <a href="https://api.carbonintensity.org.uk/">NESO’s GB Carbon Intensity API</a> without sending vehicle inputs. Data under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; selected and aligned to UTC. <a id="dataLink" href="#">View source data ↗</a></p>
+    </div>
+  </section>
+  <footer>Shiftlight · Planning prototype / 2026 &nbsp;·&nbsp; No live vehicle connections</footer>
+  <noscript>This offline planner requires JavaScript.</noscript>
+</main>
+</body>
+</html>

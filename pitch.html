@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Shiftlight · Climate Technology</title>
+<style>
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box}
+body{margin:0;color:#172f29;background:#ced5cc;font:26px/1.38 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+section{padding:64px 74px;position:relative;width:1280px;height:720px;background:#f4f5ef;margin:20px auto;break-after:page}
+section:last-child{break-after:auto}
+section.dark{background:#172f29;color:white}
+h1,h2,h3{font-weight:800;line-height:1.04;letter-spacing:-.055em;margin:30px 0}
+h1{font-size:99px}h2{font-size:65px}h3{font-size:37px;color:#057351}
+em{font-style:normal;color:#057351}
+.dark em,.dark small,.dark h3{color:#d3f77c}
+small,footer{font:700 19px ui-monospace,monospace;letter-spacing:.05em}
+footer{position:absolute;bottom:42px;left:74px;right:74px;display:flex;justify-content:space-between;border-top:1px solid #a7b5ac;padding-top:16px;font-size:16px}
+section>p{max-width:1000px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:36px 0}
+article{border:1px solid #a7b5ac;border-radius:22px;padding:27px;font-size:23px}
+article h3{margin:0 0 20px}
+.num{font-size:80px;display:block;font-weight:850;letter-spacing:-.06em}
+.caption{font-size:20px}
+.dark .caption{margin:14px 0;max-width:1120px}
+.dark h2{font-size:58px}
+figure{margin:0;display:flex;gap:40px;align-items:center;margin-top:36px}
+figure img{width:730px;border-radius:16px;border:1px solid #a7b5ac}
+a{color:inherit}
+.bars{max-width:890px;display:grid;gap:12px}
+.bars div{padding:.5rem 1rem;border-radius:12px;background:#f4f5ef;color:#172f29;font-weight:750;font-size:24px}
+.bars div+div{background:#d3f77c;width:91.03%}
+@media print{body{background:white;print-color-adjust:exact}section{margin:0}}
+</style>
+</head>
+<body>
+<section class="dark">
+  <small>↗ SHIFTLIGHT / CLIMATE TECHNOLOGY</small>
+  <h1>Move the charge.<br><em>Keep the deadline.</em></h1>
+  <p>Plan interruptible EV charging at a shared depot. Find cleaner half-hours, keep each van inside its parking window and explain when the shift cannot fit.</p>
+  <p class="caption">Browser prototype · No hardware, credentials or live vehicle connection</p>
+  <footer><span>BEYONDTOMORROW SUMMIT</span><span>01 / 06</span></footer>
+</section>
+<section>
+  <small>01 · THE DEPOT PROBLEM</small>
+  <h2>Five vans. Two charging slots.<br><em>One leaves at 19:00.</em></h2>
+  <div class="cols">
+    <article><h3>80.5 kWh</h3>The fictional fleet needs 23 half-hour blocks at 7 kW each. The first vehicle arrives at 14:00 UTC.</article>
+    <article><h3>14 kW</h3>Only two vans can draw power simultaneously. Deferring everyone to the cleanest hour won’t work.</article>
+    <article><h3>19:00</h3>Van 2 must leave before the late-evening drop in grid intensity. A cleaner plan must still serve it.</article>
+  </div>
+  <footer><span>SHIFTLIGHT / THE SAMPLE SHIFT</span><span>02 / 06</span></footer>
+</section>
+<section>
+  <small>02 · THE PRODUCT</small>
+  <figure>
+    <img src="board.png" alt="Shiftlight dispatch board: a five-van schedule with 23 of 23 half-hour blocks assigned.">
+    <figcaption><h3>A dispatch board, not a green score.</h3>
+    <p>Switch schedules, inspect each interval and export a CSV. All scheduling happens on device.</p>
+    <p class="caption">Try “one bay”. Twenty blocks fit, leaving a 10.5 kWh shortfall. The planner shows the arithmetic instead of claiming carbon savings.</p></figcaption>
+  </figure>
+  <footer><span>SHIFTLIGHT / ARCHIVED GB READINGS · 30 DEC 2026</span><span>03 / 06</span></footer>
+</section>
+<section>
+  <small>03 · IMPLEMENTATION</small>
+  <h2>One network. <em>Two fair baselines.</em></h2>
+  <div class="cols">
+    <article><h3>1 / Maximise</h3>Connect vehicle requests to eligible half-hours. Unit edges prevent double charging. Each slot shares a site cap.</article>
+    <article><h3>2 / Minimise</h3>Min-cost flow can reassign previous choices. Charge as early as possible or minimise forecast intensity, holding served energy equal.</article>
+    <article><h3>3 / Explain</h3>If demand cannot fit, a residual cut gives a checkable upper bound. No percentage comparison appears for an incomplete plan.</article>
+  </div>
+  <p class="caption">Verified both objectives and shortfall certificates against exhaustive search on 200 small generated cases. Fixed 7 kW sessions; one UTC day; up to 12 vehicles.</p>
+  <footer><span>SHIFTLIGHT / DEPENDENCY-FREE JAVASCRIPT</span><span>04 / 06</span></footer>
+</section>
+<section class="dark">
+  <small>04 · RETROSPECTIVE REPLAY / NOT MEASURED AVOIDED EMISSIONS</small>
+  <h2><em>18 lower.</em> Three ties. Three worse.</h2>
+  <p>Same fictional demand on 24 complete GB days, 1,932 kWh per policy. Score the two fixed plans with estimated outturn intensity, not the forecast used for scheduling.</p>
+  <div class="bars">
+    <div>Earliest · 283.112 kg CO₂</div>
+    <div>Forecast-aware · 257.709 kg CO₂</div>
+  </div>
+  <p class="caption">9.0% lower aggregate estimate. On 3 December, the forecast-aware plan instead scored 189 g higher. These are archived national averages, not marginal emissions or day-ahead forecast vintages.</p>
+  <p class="caption">NESO GB Carbon Intensity API, 1–30 December 2026. Excluded 12–13 and 19–22 December for incomplete records. No interpolation.</p>
+  <footer><span>SHIFTLIGHT / ARCHIVE AUDIT</span><span>05 / 06</span></footer>
+</section>
+<section>
+  <small>05 · FROM REPLAY TO A REAL PILOT</small>
+  <h2>Test the forecast <em>before the shift.</em></h2>
+  <div class="cols">
+    <article><h3>Shadow mode</h3>Partner with one small depot. Collect consented, anonymised windows and timestamp each forecast before computing both plans.</article>
+    <article><h3>Success criteria</h3>Track energy served by departure, misses per vehicle, actual charger losses and outturn-weighted intensity against current practice.</article>
+    <article><h3>Before control</h3>Include charger availability, taper, tariffs and priority rules. Validate electrical limits with operators. Keep humans in charge.</article>
+  </div>
+  <p class="caption">Data: <a href="https://api.carbonintensity.org.uk/">National Energy System Operator</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · filtered and aligned to UTC. AI-assisted prototype; no customer claims.</p>
+  <footer><span>SHIFTLIGHT / OPEN INDEX.HTML TO TRY IT OFFLINE</span><span>06 / 06</span></footer>
+</section>
+</body>
+</html>
